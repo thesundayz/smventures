@@ -52,7 +52,7 @@ describe('the email to SMVentures', () => {
 })
 
 describe('the route', () => {
-  const route = readFileSync('app/api/contact/route.ts', 'utf8')
+  const route = readFileSync('worker/contact.ts', 'utf8')
   it('limits per IP, validates on the server, drops spam, and needs RESEND_API_KEY and CONTACT_TO', () => {
     assert.match(route, /const wait = limiter\.hit\(ip\)/)
     assert.match(route, /const result = validateContact\(body\)/)

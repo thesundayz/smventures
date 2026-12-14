@@ -1,5 +1,5 @@
 // The contact form's rules, shared by the form (app/components/ContactForm.tsx) and the route
-// handler (app/api/contact/route.ts). No imports, so `node --test` can load it directly.
+// handler (worker/contact.ts on Cloudflare). No imports, so `node --test` can load it directly.
 
 export const CONTACT_KINDS = ['pitch', 'partnership', 'investor', 'other'] as const
 export type ContactKind = (typeof CONTACT_KINDS)[number]

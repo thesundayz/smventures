@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InsightArticle from "@/app/components/insights/InsightArticle";
-import { LANGS, getDictionary, localePath } from "@/app/i18n";
+import { getDictionary, localePath } from "@/app/i18n";
 import { langFrom } from "@/app/i18n/server";
+import { insightStaticParams } from "@/app/lib/insight-params";
 import { visibleInsights } from "@/app/lib/insights";
 import { pageMetadata } from "@/app/lib/seo";
 
@@ -11,7 +12,7 @@ import { pageMetadata } from "@/app/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LANGS.flatMap((lang) => visibleInsights(lang).map((post) => ({ lang, slug: post.slug })));
+  return insightStaticParams();
 }
 
 async function find(params: PageProps<"/[lang]/insights/[slug]">["params"]) {

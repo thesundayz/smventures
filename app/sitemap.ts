@@ -4,6 +4,9 @@ import { publishedInsights } from "./lib/insights";
 import { BASE_URL } from "./lib/links";
 import { sitemapEntries } from "./lib/sitemap-entries";
 
+// Static export (Cloudflare): written to out/ at build time.
+export const dynamic = "force-static";
+
 // Pages that exist in both languages.
 const SITE_PAGES = ["/", "/about", "/for-shareholders", "/privacy"];
 
